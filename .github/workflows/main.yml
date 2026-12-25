@@ -90,4 +90,6 @@ jobs:
           DB_URL: jdbc:mysql://127.0.0.1:3306/tickethub?serverTimezone=UTC
           DB_USERNAME: root
           DB_PASSWORD: root
+          # Test value for CI only (HS512 needs at least 64 characters)
+          JWT_SECRET: ci-test-value-not-used-anywhere-else-ci-test-value-not-used-anywhere-else
         run: ./mvnw verify checkstyle:check spotbugs:check

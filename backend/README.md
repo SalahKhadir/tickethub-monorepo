@@ -216,7 +216,8 @@ Create `src/main/resources/application-local.properties` (not committed):
 spring.datasource.url=jdbc:mysql://localhost:3306/tickethub?serverTimezone=UTC
 spring.datasource.username=your_mysql_user
 spring.datasource.password=your_mysql_password
-app.jwt.secret=your_strong_secret_here
+# At least 64 characters, for example from: openssl rand -hex 64
+app.jwt.secret=your_generated_secret
 ```
 
 ### 3. Run the application
@@ -238,10 +239,10 @@ All configurable properties (with their environment variable overrides):
 | `spring.datasource.url` | `DB_URL` | `jdbc:mysql://localhost:3306/tickethub?serverTimezone=UTC` | MySQL connection URL |
 | `spring.datasource.username` | `DB_USERNAME` | `root` | MySQL username |
 | `spring.datasource.password` | `DB_PASSWORD` | `root` | MySQL password |
-| `app.jwt.secret` | `JWT_SECRET` | *(dev default)* | JWT signing secret — **change for production** |
+| `app.jwt.secret` | `JWT_SECRET` | *(none, required)* | JWT signing secret, at least 64 characters |
 | `app.jwt.expiration-ms` | `JWT_EXPIRATION_MS` | `86400000` (24 h) | JWT token validity in milliseconds |
 
-> **Production note:** Always override `JWT_SECRET` and database credentials using environment variables or a secrets manager. Never rely on the defaults.
+> **Production note:** Set `JWT_SECRET` and override the database credentials using environment variables or a secrets manager. Never rely on the database defaults.
 
 ---
 
